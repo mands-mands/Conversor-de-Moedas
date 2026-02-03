@@ -8,6 +8,10 @@ public class Main {
         Scanner teclado = new Scanner(System.in);
         boolean continuar = true;
 
+        Conexao conexao = new Conexao();
+        Moeda moeda;
+
+
         System.out.println("""
                 --------------------------------------------
                      BEM VINDO/A AO CONVERSOR DE MOEDAS
@@ -43,8 +47,6 @@ public class Main {
                     Digite o valor que deseja converter:""");
                     double valor = teclado.nextDouble();
 
-                    Conexao conexao = new Conexao();
-                    Moeda moeda;
                     switch (escolha){
                         case 1:
                             moeda = conexao.conectaApi("BRL", "USD", valor);

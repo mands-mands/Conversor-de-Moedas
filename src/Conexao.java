@@ -8,8 +8,15 @@ import java.net.http.HttpResponse;
 
 public class Conexao {
 
+    String apiKey = System.getenv("apiKey");
+
     public Moeda conectaApi(String moeda1, String moeda2, double valor){
-        URI endereco = URI.create("https://v6.exchangerate-api.com/v6/32e7deee7e4abbc4f2f3cbad/pair/" + moeda1 + "/" + moeda2 + "/" + valor);
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new RuntimeException(
+                    "API Key não encontrada. Configure a variável de ambiente EXCHANGE_API_KEY."
+            );
+        }
+        URI endereco = URI.create("https://v6.exchangerate-api.com/v6/" + apiKey + "/pair/" + moeda1 + "/" + moeda2 + "/" + valor);
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder().uri(endereco).build();
         HttpResponse<String> response = null;
